@@ -16,10 +16,10 @@ def TEST_INTER = 'ca-app-pub-3940256099942544/1033173712'
 def TEST_REWARD = 'ca-app-pub-3940256099942544/5224354917'
 
 // Real AdMob ids (AdMob > Apps > Pati Koprusu)
-def REAL_APP = 'TODO_APP'
-def REAL_BANNER = 'TODO_BANNER'
-def REAL_INTER = 'TODO_INTER'
-def REAL_REWARD = 'TODO_REWARD'
+def REAL_APP = 'ca-app-pub-1210933263813150~1286384551'
+def REAL_BANNER = 'ca-app-pub-1210933263813150/7388437678'
+def REAL_INTER = 'ca-app-pub-1210933263813150/7444598794'
+def REAL_REWARD = 'ca-app-pub-1210933263813150/8015444437'
 
 // Copies the single-file HTML5 game (built by tools/build.py) into the APK assets.
 def buildGame = tasks.register('buildGame', Exec) {
