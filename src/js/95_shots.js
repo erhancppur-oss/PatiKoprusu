@@ -32,7 +32,7 @@
     if (opts.freeze) Game.freeze = opts.freeze;
   }
 
-  setTimeout(() => {
+  window.__stage = (() => {
     switch (shot) {
       case 'play':
         play(4, { water: 0.22, tiles: bridge('araba', 0).concat(bridge('çay', 5)), slot: ['k', 'e', 'd'],
@@ -46,7 +46,7 @@
         Fx.text('+21', Game.cat.x, Lay.deckY - 70, '#ffd84a', 30, 99);
         Fx.text('YENİ KELİME!', W / 2, Lay.seaTop - 70, '#7dffbe', 24, 99);
         Fx.text('SU ALÇALDI!', W / 2, Lay.seaTop - 30, '#bdf2ff', 26, 99);
-        Fx.texts.forEach(t => t.age = 0.3);
+        Fx.texts.forEach(t => { t.age = 0.3; t.life = 1.2; });
         Game.cat.hopT = 0.22;
         break;
       case 'danger':
@@ -54,13 +54,13 @@
         play(9, { water: 0.84, mood: 'scared', tiles: bridge('ev', 0).concat(bridge('top', 2)), slot: ['s', 'u'],
           sky: [['n', 0.25, 0.2], ['a', 0.6, 0.27, true], ['k', 0.38, 0.45], ['e', 0.8, 0.4], ['i', 0.15, 0.6], ['r', 0.55, 0.62]] });
         Fx.splash(W * 0.7, waterY(0.84));
-        Fx.text('ŞLOP!', W * 0.7, waterY(0.84) - 28, '#e6fbff', 20, 99); Fx.texts.forEach(t => t.age = 0.3);
+        Fx.text('ŞLOP!', W * 0.7, waterY(0.84) - 28, '#e6fbff', 20, 99); Fx.texts.forEach(t => { t.age = 0.3; t.life = 1.2; });
         break;
       case 'ice':
         Save.d.equip.theme = 'buzul'; Save.d.equip.hat = 'kaptan'; Save.d.equip.neck = 'fular';
         play(11, { water: 0.4, freeze: 3.4, tiles: bridge('kar', 0).concat(bridge('buz', 3), bridge('ayı', 6)), slot: ['k', 'u', 'ş'],
           sky: [['l', 0.2, 0.25], ['a', 0.55, 0.18], ['o', 0.8, 0.3], ['t', 0.35, 0.42], ['m', 0.68, 0.5], ['e', 0.12, 0.55]] });
-        Fx.text('DONDURUCU! ❄️', W / 2, Lay.seaTop - 60, '#bdf2ff', 28, 99); Fx.texts.forEach(t => t.age = 0.3);
+        Fx.text('DONDURUCU! ❄️', W / 2, Lay.seaTop - 60, '#bdf2ff', 28, 99); Fx.texts.forEach(t => { t.age = 0.3; t.life = 1.2; });
         break;
       case 'shop':
         Save.d.owned.hat.push('kovboy'); Save.d.equip.hat = 'kovboy'; Save.d.equip.eyes = 'gunes'; Save.d.equip.neck = 'papyon'; Save.d.equip.theme = 'gece';
@@ -94,7 +94,7 @@
         document.documentElement.style.background = document.body.style.background = 'transparent';
         break;
     }
-  }, 300);
+  });
 
   /** Icon layers drawn full-canvas (page is opened at 1024x1024 css px... scaled by the capture). */
   window.__drawIcon = function (c) {

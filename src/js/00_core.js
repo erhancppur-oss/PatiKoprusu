@@ -2,7 +2,7 @@
 /* ============================================================
  * Pati Köprüsü - core: canvas, helpers, Turkish text, save data
  * ============================================================ */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const $ = id => document.getElementById(id);
 const cv = $('game');
 const ctx = cv.getContext('2d');

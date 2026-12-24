@@ -8,7 +8,7 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #7fd3f0; font-family: 'Trebuchet MS', 'Segoe UI', Roboto, Arial, sans-serif; color: #fff; touch-action: none; overscroll-behavior: none; }
-  #game { position: fixed; inset: 0; display: block; touch-action: none; }
+  #game { position: fixed; top:0;right:0;bottom:0;left:0; display: block; touch-action: none; }
   .hidden { display: none !important; }
   button { font-family: inherit; cursor: pointer; border: none; color: inherit; touch-action: manipulation; }
   :root { --ink: #3b2414; --wood: #b8743a; --woodD: #6b3d17; --cream: #fff6e4; --gold: #ffc93c; --coral: #ff6b5a; --mint: #3fd6a0; --sky: #4fb8e8;
@@ -52,7 +52,7 @@
   #okBtn[disabled] { filter: grayscale(.7); opacity: .7; }
 
   /* ---------- screens ---------- */
-  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(16px + var(--sat)) calc(16px + var(--sar)) calc(70px + var(--sab)) calc(16px + var(--sal)); background: rgba(30, 16, 6, .45); overflow-y: auto; }
+  .screen { position: fixed; top:0;right:0;bottom:0;left:0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(16px + var(--sat)) calc(16px + var(--sar)) calc(70px + var(--sab)) calc(16px + var(--sal)); background: rgba(30, 16, 6, .45); overflow-y: auto; }
   .card { width: min(400px, 100%); background: linear-gradient(180deg, #fffaf0, #f6e4c4); color: var(--ink); border-radius: 26px; border: 3px solid var(--woodD); box-shadow: 0 8px 0 var(--woodD), 0 18px 40px rgba(0,0,0,.3); padding: 18px 16px; text-align: center; animation: slideIn .35s cubic-bezier(.3,1.5,.5,1); }
   .card h2 { margin: 0 0 4px; font-size: 28px; font-weight: 900; color: #c8661c; }
   .card h2.bad { color: #2f86c9; }
@@ -65,6 +65,7 @@
   .btn.white { background: #fff; font-size: 17px; padding: 10px; }
   .btn small { display: block; font-size: 12px; font-weight: 700; opacity: .9; }
   .btn[disabled] { opacity: .45; }
+  #bNoAds { font-size: 14px; padding: 8px; }
   .row2 { display: flex; gap: 10px; } .row2 .btn { flex: 1; }
 
   #menu { justify-content: space-between; background: none; }
@@ -113,7 +114,7 @@
   .item button.poor { opacity: .5; }
 
   #about { background: none; padding: 0; justify-content: flex-start; }
-  #aboutCv { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #aboutCv { position: absolute; top:0;right:0;bottom:0;left:0; width: 100%; height: 100%; }
   #aboutInfo { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(18px + var(--sab)); text-align: center; color: var(--ink); font-size: 13.5px; line-height: 1.45; font-weight: 700; background: rgba(255,250,240,.93); border-top: 4px solid var(--woodD); border-radius: 22px 22px 0 0; }
   #aboutInfo a { color: #1d6fb0; }
   #aboutInfo .btn { max-width: 300px; margin: 10px auto 0; }
@@ -152,6 +153,7 @@
     <div id="menuStats"></div>
     <button class="btn mint" id="playBtn">OYNA<small id="playSub">Bölüm 1</small></button>
     <div class="row2"><button class="btn white" id="lvBtn">🗺️ Bölümler</button><button class="btn white" id="shopBtn">🎩 Mağaza</button></div>
+    <button class="btn white" id="bNoAds"></button>
   </div>
 </div>
 
@@ -161,6 +163,7 @@
   <div class="setrow">Ses efektleri <button class="tog" id="tSfx"></button></div>
   <div class="setrow">Müzik <button class="tog" id="tMusic"></button></div>
   <div class="setrow">Titreşim <button class="tog" id="tVib"></button></div>
+  <button class="btn white" id="sNoAds"></button>
   <button class="btn white" id="howBtn2">Nasıl oynanır?</button>
   <button class="btn white" id="privBtn">Gizlilik seçenekleri</button>
   <button class="btn white" id="privPolicy">Gizlilik politikası</button>

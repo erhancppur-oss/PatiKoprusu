@@ -282,7 +282,7 @@ const Game = {
     const walkBob = cat.walk ? Math.abs(Math.sin(cat.walk)) * 3 : 0;
     drawCat(c, cat.x, Lay.deckY - hop - walkBob, { s: this.catScale(), dir: cat.dir, walk: cat.walk, mood: cat.mood, blink: cat.blink > 0, t, look: cat.look, tilt: cat.mood === 'sad' ? Math.sin(t * 18) * 0.12 : 0 });
     if (frozen) {
-      c.fillStyle = 'rgba(190,235,255,.18)'; c.fillRect(0, 0, W, wy);
+      c.fillStyle = 'rgba(120,190,235,.14)'; c.fillRect(0, 0, W, wy);
       c.fillStyle = 'rgba(255,255,255,.8)';
       for (let i = 0; i < 20; i++) { const x = (i * 71 + t * 20) % W, y = (i * 53 + t * 30) % wy; c.beginPath(); c.arc(x, y, 1.8, 0, 7); c.fill(); }
       c.font = "900 20px 'Trebuchet MS', Roboto"; c.textAlign = 'center'; c.fillStyle = '#fff'; c.strokeStyle = '#2f86b8'; c.lineWidth = 4;

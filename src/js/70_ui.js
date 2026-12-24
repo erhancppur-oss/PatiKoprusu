@@ -15,6 +15,14 @@ const UI = {
     clearTimeout(this.toastT); this.toastT = setTimeout(() => t.classList.remove('show'), ms);
   },
 
+  /** One-time purchase button and the video icons follow the ownership. */
+  ads() {
+    const own = NoAds.owned();
+    $('bNoAds').textContent = NoAds.label(); $('bNoAds').classList.toggle('hidden', own); $('sNoAds').textContent = own ? NoAds.short() : NoAds.label();
+    $('dblBtn').textContent = own ? "🐟 Balıkları 2'ye katla" : "📺 Balıkları 2'ye katla";
+    $('saveBtn').innerHTML = own ? '💧 Suyu boşalt<small>ve kaldığın yerden devam et</small>' : '📺 Reklam izle, suyu boşalt<small>ve kaldığın yerden devam et</small>';
+  },
+
   /* ---------- menu ---------- */
   menu() {
     Game.state = 'menu'; Game.tiles = []; Game.units = 0; Game.water = 0.15; Game.cfg = levelCfg(Math.max(1, Save.d.unlocked));
@@ -25,6 +33,7 @@ const UI = {
     Game.cfg = Object.assign({}, Game.cfg, { need: 10 });
     Game.tiles = Array.from('pati').map((ch, i) => ({ ch, gold: i === 3, u: i, w: 1, born: -9 }));
     Game.units = 4; Game.cat.x = Game.cat.tx = Game.catHome();
+    this.ads();
     const lv = Save.d.unlocked;
     $('playSub').textContent = 'Bölüm ' + lv;
     $('menuStats').innerHTML = `<span><span class="fish"></span>${Save.d.fish}</span><span>📖 ${Save.d.found.length} kelime</span><span>⭐ ${Object.values(Save.d.stars).reduce((a, b) => a + b, 0)}</span>`;
@@ -110,7 +119,7 @@ const UI = {
     if (!o) { o = document.createElement('div'); o.id = 'offer'; o.className = 'screen hidden'; document.body.insertBefore(o, $('toast')); }
     o.innerHTML = `<div class="card"><h2>${ic} ${nm} bitti!</h2><p>${desc}</p>
       <button class="btn" id="ofBuy" ${Save.d.fish < price ? 'disabled' : ''}><span class="fish"></span>${price} balıkla al</button>
-      <button class="btn purple" id="ofAd" ${AdManager.rewardedReady() ? '' : 'disabled'}>📺 Reklam izle, 1 tane bedava</button>
+      <button class="btn purple" id="ofAd" ${AdManager.rewardedReady() ? '' : 'disabled'}>${NoAds.owned() ? '🎁 1 tane bedava' : '📺 Reklam izle, 1 tane bedava'}</button>
       <button class="btn white" id="ofNo">Vazgeç</button></div>`;
     this.pause(true); this.show('offer');
     $('ofBuy').onclick = () => { Save.d.fish -= price; Save.d.boost[k]++; Save.save(); Sfx.coin(); this.resume(); this.hud(); };
@@ -225,6 +234,7 @@ const UI = {
 
   settings() {
     const set = (id, v) => { $(id).textContent = v ? 'Açık' : 'Kapalı'; $(id).classList.toggle('on', v); };
+    this.ads();
     set('tSfx', Save.d.sfx); set('tMusic', Save.d.music); set('tVib', Save.d.vib);
     $('privBtn').classList.toggle('hidden', !AdManager.privacyRequired());
     this.show('settings');
@@ -233,9 +243,13 @@ const UI = {
 
 /* ---------- wiring ---------- */
 function bindUI() {
+  NoAds.setLang(() => 'tr');
+  NoAds.onChange(own => { UI.ads(); if (own) AdManager.banner(false); });
   const on = (id, f) => { $(id).onclick = e => { Sfx.ensure(); f(e); }; };
   on('playBtn', () => { Sfx.click(); UI.startLevel(Save.d.unlocked); });
   on('lvBtn', () => { Sfx.click(); UI.levels(); });
+  on('bNoAds', () => { Sfx.click(); NoAds.open(); });
+  on('sNoAds', () => { Sfx.click(); NoAds.open(); });
   on('lvBack', () => UI.menu());
   on('shopBtn', () => { Sfx.click(); UI.shopTab = 'hat'; UI.show('shop'); UI.shop(); });
   on('shopBack', () => UI.menu());

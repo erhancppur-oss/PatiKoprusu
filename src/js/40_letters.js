@@ -101,31 +101,6 @@ const Letters = {
   },
 };
 
-function drawBalloon(c, l, t, frozen) {
-  const r = l.r * easeOut(l.scale);
-  if (r < 1) return;
-  const x = l.x, y = l.y;
-  // string
-  c.strokeStyle = 'rgba(80,50,30,.5)'; c.lineWidth = 1.2;
-  c.beginPath(); c.moveTo(x, y + r); c.quadraticCurveTo(x + Math.sin(t * 3 + l.ph) * 5, y + r + 10, x, y + r + 18); c.stroke();
-  if (l.gold) {
-    const gl = c.createRadialGradient(x, y, r * 0.5, x, y, r * 1.9);
-    gl.addColorStop(0, 'rgba(255,230,100,.7)'); gl.addColorStop(1, 'rgba(255,230,100,0)');
-    c.fillStyle = gl; c.beginPath(); c.arc(x, y, r * 1.9, 0, 7); c.fill();
-  }
-  const col = frozen ? '#bfe9ff' : l.gold ? '#ffc93c' : l.col;
-  const g = c.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r * 1.05);
-  g.addColorStop(0, '#ffffff'); g.addColorStop(0.25, col); g.addColorStop(1, shade(col, -0.28));
-  c.fillStyle = g;
-  c.beginPath(); c.ellipse(x, y, r, r * 1.08, 0, 0, 7); c.fill();
-  c.beginPath(); c.moveTo(x - 4, y + r * 1.06); c.lineTo(x + 4, y + r * 1.06); c.lineTo(x, y + r * 1.06 + 5); c.closePath(); c.fillStyle = shade(col, -0.28); c.fill();
-  c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x, y, r, r * 1.08, 0, 0, 7); c.stroke();
-  c.font = `900 ${r * 1.15}px 'Trebuchet MS', Roboto, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.85)'; c.strokeText(trUp(l.ch), x, y + r * 0.08);
-  c.fillStyle = l.gold ? '#7a4a00' : '#3b1d08'; c.fillText(trUp(l.ch), x, y + r * 0.08);
-  if (frozen) { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - r * 0.6, y - r * 0.2); c.lineTo(x - r * 0.2, y - r * 0.6); c.stroke(); }
-  if (l.gold) { c.fillStyle = `rgba(255,255,255,${0.5 + 0.5 * Math.sin(t * 6 + l.ph)})`; star(c, x + r * 0.6, y - r * 0.7, r * 0.25); }
-}
 
 function shade(hex, k) {
   const n = parseInt(hex.slice(1), 16);
